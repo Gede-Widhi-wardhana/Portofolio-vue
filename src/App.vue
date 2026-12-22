@@ -1,18 +1,114 @@
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import { listTools, listProyek } from './data/portofolio'
 
 import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
 import PreLoader from './components/PreLoader.vue'
+
+// State tema
+const isDark = ref(false)
+
+// Terapkan tema ke elemen HTML
+const applyTheme = (dark) => {
+  document.documentElement.classList.toggle('dark', dark)
+}
+
+// Membaca tema tersimpan
+onMounted(() => {
+  const savedTheme = localStorage.getItem('theme')
+
+  if (savedTheme !== null) {
+    isDark.value = savedTheme === 'dark'
+  } else {
+    isDark.value = window.matchMedia(
+      '(prefers-color-scheme: dark)'
+    ).matches
+  }
+
+  applyTheme(isDark.value)
+})
+
+// Mengubah tema
+const toggleTheme = () => {
+  isDark.value = !isDark.value
+
+  applyTheme(isDark.value)
+
+  localStorage.setItem(
+    'theme',
+    isDark.value ? 'dark' : 'light'
+  )
+}
+
+// Formulir kontak
+const form = ref({
+  name: '',
+  email: '',
+  message: '',
+  website: '',
+})
+
+const sending = ref(false)
+const feedback = ref('')
+const feedbackSuccess = ref(false)
+
+const submitContact = async () => {
+  sending.value = true
+  feedback.value = ''
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(form.value),
+    })
+
+    const result = await response.json()
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Gagal mengirim pesan.')
+    }
+
+    feedback.value = 'Pesan berhasil dikirim! Terima kasih sudah menghubungi saya.'
+    feedbackSuccess.value = true
+
+    form.value = {
+      name: '',
+      email: '',
+      message: '',
+      website: '',
+    }
+
+  } catch (error) {
+    feedback.value = error.message || 'Terjadi kesalahan. Silakan coba lagi.'
+    feedbackSuccess.value = false
+
+  } finally {
+    sending.value = false
+  }
+}
 </script>
 
 <template>
   <PreLoader />
 
+<div
+  class="min-h-screen w-full
+  bg-[#8fa1eb] text-white
+  dark:bg-slate-950 dark:text-slate-100
+  transition-colors duration-300"
+>
   <div class="container mx-auto px-4">
-    <Navbar />
 
+    <Navbar
+      :is-dark="isDark"
+      @toggle-theme="toggleTheme"
+    />
+    
     <main id="beranda">
       <!-- Hero Section -->
       <section class="grid md:grid-cols-2 grid-cols-1 items-center pt-10 gap-6">
@@ -45,7 +141,7 @@ import PreLoader from './components/PreLoader.vue'
         </div>
 
         <img
-          src="/assets/Gede Widhi Wardhana.png"
+          src="/assets/Gede Widhi Wardhana-nbg.png"
           alt="Gede Widhi Wardhana"
           class="w-[500px] rounded-4xl md:ml-auto"
         />
@@ -83,11 +179,12 @@ import PreLoader from './components/PreLoader.vue'
           Project
         </h2>
 
-        <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4">
+        <div class="grid xl:grid-cols-4 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4">
           <div
             v-for="proyek in listProyek"
             :key="proyek.id"
-            class="p-4 rounded-md bg-sky-900"
+            class="p-4 rounded-md bg-sky-900
+            dark:bg-slate-800 transition-colors duration-300"
           >
             <img :src="proyek.gambar" :alt="proyek.nama" />
 
@@ -122,52 +219,127 @@ import PreLoader from './components/PreLoader.vue'
       </section>
 
       <!-- Contact Section -->
+            
       <section id="kontak" class="mt-32 py-10">
-        <h2 class="text-4xl font-bold text-center mb-10">
+
+        <h2 class="text-4xl font-bold text-center mb-4">
           Kontak
         </h2>
 
+        <p class="text-center mb-10 opacity-70">
+          Mari terhubung dengan saya
+        </p>
+
         <form
-          action="https://formsubmit.co/wardhanagedewidhi@gmail.com"
-          method="POST"
-          class="bg-sky-900 p-10 sm:w-fit w-full mx-auto rounded-md"
+          @submit.prevent="submitContact"
+          class="bg-sky-900 dark:bg-slate-800
+          p-8 sm:p-10 sm:w-[500px] w-full mx-auto rounded-md
+          transition-colors duration-300"
         >
+
           <div class="flex flex-col gap-6">
+
+            <!-- Nama -->
+            <div>
+              <label class="block mb-2 font-semibold">
+                Nama lengkap
+              </label>
+
+              <input
+                v-model="form.name"
+                type="text"
+                placeholder="Masukkan nama lengkap..."
+                required
+                maxlength="100"
+                class="w-full border border-zinc-600
+                dark:border-slate-600 dark:bg-slate-900
+                dark:text-white p-3 rounded-md outline-none
+                focus:border-blue-500"
+              />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="block mb-2 font-semibold">
+                Email
+              </label>
+
+              <input
+                v-model="form.email"
+                type="email"
+                placeholder="Masukkan email..."
+                required
+                maxlength="254"
+                class="w-full border border-zinc-600
+                dark:border-slate-600 dark:bg-slate-900
+                dark:text-white p-3 rounded-md outline-none
+                focus:border-blue-500"
+              />
+            </div>
+
+            <!-- Pesan -->
+            <div>
+              <label class="block mb-2 font-semibold">
+                Pesan
+              </label>
+
+              <textarea
+                v-model="form.message"
+                rows="6"
+                placeholder="Masukkan pesan..."
+                required
+                maxlength="3000"
+                class="w-full border border-zinc-600
+                dark:border-slate-600 dark:bg-slate-900
+                dark:text-white p-3 rounded-md outline-none
+                focus:border-blue-500"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot anti-spam -->
             <input
+              v-model="form.website"
               type="text"
-              name="nama"
-              placeholder="Nama lengkap"
-              required
-              class="border border-zinc-600 p-2 rounded-md"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              class="hidden"
             />
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              required
-              class="border border-zinc-600 p-2 rounded-md"
-            />
+            <!-- Feedback -->
+            <p
+              v-if="feedback"
+              aria-live="polite"
+              :class="feedbackSuccess ? 'text-green-300' : 'text-red-300'"
+            >
+              {{ feedback }}
+            </p>
 
-            <textarea
-              name="pesan"
-              rows="7"
-              placeholder="Pesan"
-              required
-              class="border border-zinc-600 p-2 rounded-md"
-            ></textarea>
-
+            <!-- Tombol -->
             <button
               type="submit"
-              class="bg-blue-800 p-3 rounded-lg hover:bg-blue-700"
+              :disabled="sending"
+              class="bg-blue-800 hover:bg-blue-700
+              disabled:opacity-50 disabled:cursor-not-allowed
+              p-3 rounded-lg transition-all"
             >
-              Kirim Pesan
+              <span v-if="sending">
+                Mengirim pesan...
+              </span>
+
+              <span v-else>
+                Kirim Pesan
+              </span>
             </button>
+
           </div>
         </form>
       </section>
+
     </main>
 
     <Footer />
   </div>
+</div>
 </template>
+
