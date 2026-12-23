@@ -51,19 +51,19 @@ onUnmounted(() => {
         :class="active ? 'top-0 opacity-100' : '-top-10 opacity-0'"
       >
         <li>
-          <a href="#beranda">Beranda</a>
+          <RouterLink to="/#beranda">Beranda</RouterLink>
         </li>
 
         <li>
-          <a href="#tentang">Tentang</a>
+          <RouterLink to="/#tentang">Tentang</RouterLink>
         </li>
 
         <li>
-          <a href="#proyek">Project</a>
+          <RouterLink to="/#proyek">Project</RouterLink>
         </li>
 
         <li>
-          <a href="#kontak">Contact</a>
+          <RouterLink to="/#kontak">Contact</RouterLink>
         </li>
       </ul>
 

@@ -84,6 +84,7 @@ export const listProyek = [
   {
     id: 1,
     gambar: '/assets/proyek/kubi.jpg',
+    slug: 'kursus-hobi',
     nama: 'Kursus Hobi',
     desk: 'Platform kursus hobi, dari cari kursus, daftar, bayar, sampai dapat sertifikat.',
     tools: ['Laravel', 'Tailwind CSS', 'MySQL'],
@@ -92,6 +93,7 @@ export const listProyek = [
   {
     id: 2,
     gambar: '/assets/proyek/sierra.png',
+    slug: 'sierra',
     nama: 'SIERRA',
     desk: 'Sistem pengajuan dan pengelolaan surat akademik secara digital.',
     tools: ['Laravel', 'Tailwind CSS', 'MySQL'],
@@ -100,6 +102,7 @@ export const listProyek = [
   {
     id: 3,
     gambar: '/assets/proyek/portofolio.png',
+    slug: 'web-portofolio',
     nama: 'Web Portofolio',
     desk: 'Website portofolio pribadi, untuk menampilkan karya dan pengalaman.',
     tools: ['Vite', 'ReactJS', 'Tailwind CSS', 'AOS'],
@@ -108,6 +111,7 @@ export const listProyek = [
   {
     id: 4,
     gambar: '/assets/proyek/taniloka.jpeg',
+    slug: 'taniloka',
     nama: 'TaniLoka',
     desk: 'Website untuk menjual produk pertanian secara online.',
     tools: ['MySQL', 'Tailwind CSS', 'Laravel'],
@@ -116,6 +120,7 @@ export const listProyek = [
   {
     id: 5,
     gambar: '/assets/proyek/moviematch.png',
+    slug: 'moviematch',
     nama: 'MovieMatch',
     desk: 'Website untuk mencari rekomendasi film berdasarkan preferensi.',
     tools: ['MySQL', 'Tailwind CSS', 'Laravel'],

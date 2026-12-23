@@ -4,9 +4,9 @@
     <h2 class="text-2xl font-bold">Portofolio</h2>
 
     <div class="flex gap-7">
-      <a href="#beranda">Beranda</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#proyek">Project</a>
+      <RouterLink to="/#beranda">Beranda</RouterLink>
+      <RouterLink to="/#tentang">Tentang</RouterLink>
+      <RouterLink to="/#proyek">Project</RouterLink>
     </div>
 
     <div class="flex items-center gap-3 text-2xl">
