@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from 'vue'
-import { listTools, listProyek } from '../data/portofolio.js'
+import { icons, listIcons } from '../data/portofolio.js'
 import heroImage from '/public/assets/Gede Widhi Wardhana.png'
 import { onMounted, onUnmounted } from 'vue'
+import { Icon } from '@iconify/vue'
 
+import ProyekCarousel from './ProyekCarousel.vue'
 
 
 // Formulir kontak
@@ -97,26 +99,30 @@ onUnmounted(() => {
     
 <template>
       <!-- Hero Section -->
-      <section id="beranda" class="grid md:grid-cols-2 grid-cols-1 items-center pt-10 gap-6">
+      <section id="beranda" class="grid md:grid-cols-2 grid-cols-1 items-center -pt-10 -mt-30 gap-6">
         <div class="animate__animated animate__fadeInUp animate__delay-1s">
+          <div className="flex items-center gap-3 mb-6 bg-indigo-300 text-black w-fit p-4 rounded-2xl">
+            <img src="/assets/Gede Widhi Wardhana-nbg.png" alt="Gede Widhi Wardhana" className="w-10 rounded-md" loading="lazy" />
+            <q>Ngoding itu seru, kalau ada yang semangatin.</q>
+          </div>
           <h1 class="text-5xl font-bold mb-6">
             Hai, saya Gede Widhi Wardhana
           </h1>
-          <span class="text-white-500">
+          <span>
             {{ displayedText }}<span class="animate-pulse">|</span>
           </span>
 
           <div class="flex gap-4 mt-10">
             <a
               href="https://drive.google.com/file/d/1kh0l1rBcizcEWETtG7dbvsBIvXGAftHp/view?usp=sharing"
-              class="bg-indigo-600 p-4 rounded-2xl hover:bg-indigo-500"
+              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400"
             >
               Download CV
             </a>
 
             <a
               href="#proyek"
-              class="bg-indigo-600 p-4 rounded-2xl hover:bg-indigo-500"
+              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400"
             >
               Lihat Project
             </a>
@@ -163,14 +169,14 @@ onUnmounted(() => {
             <div class="flex items-center gap-6">
               <div>
                 <h1 class="text-4xl mb-1">
-                  3<span class="text-blue-500">+</span>
+                  3 <span class="text-blue-500">+</span>
                 </h1>
                 <p>Project Selesai</p>
               </div>
 
               <div>
                 <h1 class="text-4xl mb-1">
-                  2<span class="text-blue-500">+</span>
+                  2 <span class="text-blue-500">+</span>
                 </h1>
                 <p>Tahun Pengalaman</p>
               </div>
@@ -182,68 +188,29 @@ onUnmounted(() => {
           Tools yang digunakan
         </h2>
 
-        <div class="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4" data-aos="fade-up">
+        <div class="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4 mt-10" data-aos="fade-up ">
           <div
-            v-for="tool in listTools"
-            :key="tool.id"
-            class="flex items-center gap-2 p-3 border border-gray-300 rounded-md"
+            v-for="icon in icons"
+            :key="`${copy}-${icon.name}`"
+            class="flex items-center gap-2 p-3 border border-gray-300 rounded-md transition duration-100 ease-out bg-indigo-300 hover:text-fuchsia-600 hover:bg-indigo-400 hover:-translate-y-3 hover:scale-105 hover:shadow-xl dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-fuchsia-400"
           >
-            <img
-              :src="tool.gambar"
-              :alt="tool.nama"
-              class="w-14"
-            />
+            <icon :icon="listIcons[icon.key]" width="35" height="35"/>
 
             <div>
-              <h4 class="font-bold">{{ tool.nama }}</h4>
-              <p class="opacity-50">{{ tool.ket }}</p>
+              <h4 class="font-bold">{{ icon.name }}</h4>
+              <p class="opacity-50">{{ icon.category }}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Project Section -->
+            <!-- Project Section -->
       <section id="proyek" class="mt-32 py-10" >
-        <h2 class="text-center text-4xl font-bold mb-10" data-aos="fade-up">
+        <h2 class="text-center text-4xl font-bold mt-10" data-aos="fade-up">
           Project
         </h2>
 
-        <div class="grid xl:grid-cols-4 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4" data-aos="fade-up">
-          <div
-            v-for="proyek in listProyek"
-            :key="proyek.id"
-            class="p-4 rounded-md bg-sky-900
-            dark:bg-slate-800 transition-colors duration-300"
-          >
-            <img :src="proyek.gambar" :alt="proyek.nama" />
-
-            <h3 class="text-2xl font-bold my-4">
-              {{ proyek.nama }}
-            </h3>
-
-            <p class="mb-4">
-              {{ proyek.desk }}
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span
-                v-for="tool in proyek.tools"
-                :key="tool"
-                class="py-1 px-3 bg-zinc-600 rounded-md"
-              >
-                {{ tool }}
-              </span>
-            </div>
-
-            <RouterLink
-              :to="`/proyek/${proyek.slug}`"
-              class="inline-block bg-indigo-600 hover:bg-indigo-500 p-2 rounded-lg mr-2"
-            >
-              Lihat Detail
-            </RouterLink>
-
-          </div>
-        </div>
+        <ProyekCarousel />
       </section>
 
       <!-- Contact Section -->
@@ -260,7 +227,7 @@ onUnmounted(() => {
 
         <form
           @submit.prevent="submitContact"
-          class="bg-sky-900 dark:bg-slate-800
+          class="bg-indigo-300 dark:bg-slate-800
           p-8 sm:p-10 sm:w-[500px] w-full mx-auto rounded-md
           transition-colors duration-300"
         >
@@ -279,10 +246,9 @@ onUnmounted(() => {
                 placeholder="Masukkan nama lengkap..."
                 required
                 maxlength="100"
-                class="w-full border border-zinc-600
+                class="w-full border bg-indigo-200 border-indigo-200
                 dark:border-slate-600 dark:bg-slate-900
-                dark:text-white p-3 rounded-md outline-none
-                focus:border-blue-500"
+                dark:text-white p-3 rounded-md outline-none"
               />
             </div>
 
@@ -298,10 +264,9 @@ onUnmounted(() => {
                 placeholder="Masukkan email..."
                 required
                 maxlength="254"
-                class="w-full border border-zinc-600
+                class="w-full border bg-indigo-200 border-indigo-200
                 dark:border-slate-600 dark:bg-slate-900
-                dark:text-white p-3 rounded-md outline-none
-                focus:border-blue-500"
+                dark:text-white p-3 rounded-md outline-none"
               />
             </div>
 
@@ -317,10 +282,9 @@ onUnmounted(() => {
                 placeholder="Masukkan pesan..."
                 required
                 maxlength="3000"
-                class="w-full border border-zinc-600
+                class="w-full border bg-indigo-200 border-indigo-200
                 dark:border-slate-600 dark:bg-slate-900
-                dark:text-white p-3 rounded-md outline-none
-                focus:border-blue-500"
+                dark:text-white p-3 rounded-md outline-none"
               ></textarea>
             </div>
 
@@ -347,7 +311,7 @@ onUnmounted(() => {
             <button
               type="submit"
               :disabled="sending"
-              class="bg-blue-800 hover:bg-blue-700
+              class="bg-indigo-400 hover:bg-indigo-500 border-1 border-indigo-50 px-4 py-2 rounded
               disabled:opacity-50 disabled:cursor-not-allowed
               p-3 rounded-lg transition-all"
             >

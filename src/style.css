@@ -12,3 +12,21 @@ body {
   font-family: 'Mono', monospace;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+.particle-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wave-divider path {
+  fill: #8fa1eb;
+  transition: fill 0.3s ease;
+}
+
+html.dark .wave-divider path {
+  fill: #1e293b;
+}

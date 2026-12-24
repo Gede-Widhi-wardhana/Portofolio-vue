@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -14,11 +13,12 @@ const emit = defineEmits(['toggle-theme'])
 const active = ref(false)
 
 const handleScroll = () => {
-  active.value = window.scrollY > 150
+  active.value = window.scrollY > 50
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
 })
 
 onUnmounted(() => {
@@ -27,63 +27,48 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav class="navbar py-7 flex justify-between items-center">
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pointer-events-none">
+    <nav
+      class="navbar pointer-events-auto mx-auto flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2
+      border backdrop-blur-md
+      transition-[max-width,margin,padding,border-radius,background-color,border-color,box-shadow]
+      duration-500 ease-out"
+      :class="active
+        ? 'max-w-3xl mt-3 px-5 py-2 rounded-[2rem] shadow-xl bg-[#8fa1eb] dark:bg-slate-800 border-white/20'
+        : 'max-w-[96rem] mt-0 px-0 py-7 rounded-none bg-[#8fa1eb] dark:bg-slate-800 border-transparent -mr-4 pr-10 -ml-4 pl:10'"
+    >
+      <!-- Logo -->
+      <div class="logo">
+        <h1
+          class="font-bold transition-[font-size] duration-500"
+          :class="active ? 'text-xl' : 'text-2xl md:text-3xl ml-5'"
+        >
+          Portofolio
+        </h1>
+      </div>
 
-    <!-- Logo -->
-    <div class="logo">
-      <h1 class="text-2xl md:text-3xl font-bold">
-        Portofolio
-      </h1>
-    </div>
-
-    <!-- Menu dan tombol tema -->
-    <div class="flex items-center gap-4">
-
+      <!-- Menu: di kanan pada laptop, di baris kedua pada HP -->
       <ul
-        class="menu flex items-center sm:gap-10 gap-4
-        md:static fixed left-1/2 -translate-x-1/2
-        md:translate-x-0 md:opacity-100
-        bg-white/30 dark:bg-slate-800/90
-        backdrop-blur-md p-4
-        rounded-br-2xl rounded-bl-2xl
-        md:bg-transparent md:dark:bg-transparent
-        transition-all z-40"
-        :class="active ? 'top-0 opacity-100' : '-top-10 opacity-0'"
+        class="order-last md:order-0 w-full md:w-auto md:ml-auto md:mr-4
+        flex items-center justify-center text-xl md:text-xl
+        transition-[gap] duration-500"
+        :class="active ? 'gap-4 md:gap-7' : 'gap-5 md:gap-10'"
       >
-        <li>
-          <RouterLink to="/#beranda">Beranda</RouterLink>
-        </li>
-
-        <li>
-          <RouterLink to="/#tentang">Tentang</RouterLink>
-        </li>
-
-        <li>
-          <RouterLink to="/#proyek">Project</RouterLink>
-        </li>
-
-        <li>
-          <RouterLink to="/#kontak">Contact</RouterLink>
-        </li>
+        <li class="text-base font-bold rounded-lg p-2 hover:bg-indigo-300 dark:hover:bg-slate-700 hover:text-fuchsia-500" :class="active ? 'text-base' : 'text-xl'"><RouterLink to="/#beranda">Beranda</RouterLink></li>
+        <li class="text-base font-bold rounded-lg p-2 hover:bg-indigo-300 dark:hover:bg-slate-700 hover:text-fuchsia-500" :class="active ? 'text-base' : 'text-xl'"><RouterLink to="/#tentang">Tentang</RouterLink></li>
+        <li class="text-base font-bold rounded-lg p-2 hover:bg-indigo-300 dark:hover:bg-slate-700 hover:text-fuchsia-500" :class="active ? 'text-base' : 'text-xl'"><RouterLink to="/#proyek">Project</RouterLink></li>
+        <li class="text-base font-bold rounded-lg p-2 hover:bg-indigo-300 dark:hover:bg-slate-700 hover:text-fuchsia-500" :class="active ? 'text-base' : 'text-xl'"><RouterLink to="/#kontak">Contact</RouterLink></li>
       </ul>
 
       <!-- Tombol Dark / Light Mode -->
       <button
-      @click="emit('toggle-theme')"
-      class="w-10 h-10 rounded-full
-      flex items-center justify-center
-      bg-white text-slate-800
-      dark:bg-slate-800 dark:text-yellow-400
-      transition-all"
+        @click="emit('toggle-theme')"
+        aria-label="Ganti tema"
+        class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center
+        bg-white text-slate-800 dark:bg-slate-800 dark:text-yellow-400 transition-all"
       >
-      <i
-        :class="props.isDark
-          ? 'ri-sun-line'
-          : 'ri-moon-line'"
-        class="text-xl"
-      ></i>
-    </button>
-
-    </div>
-  </nav>
+        <i :class="props.isDark ? 'ri-sun-line' : 'ri-moon-line'" class="text-xl"></i>
+      </button>
+    </nav>
+  </header>
 </template>

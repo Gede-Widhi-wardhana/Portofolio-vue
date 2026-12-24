@@ -16,7 +16,7 @@ const proyek = computed(() => {
 <template>
   <article v-if="proyek" class="max-w-4xl mx-auto py-10">
     <RouterLink to="/#proyek" class="inline-flex items-center gap-2 opacity-80 hover:opacity-100">
-      <i class="ri-arrow-left-line"></i> Back to Projects
+      <i class="ri-arrow-left-line"></i> Back
     </RouterLink>
 
     <div v-if="proyek.preview?.length" class="mt-16 space-y-6">
@@ -78,4 +78,5 @@ const proyek = computed(() => {
     <p class="mb-4">Project tidak ditemukan.</p>
     <RouterLink to="/#proyek" class="underline">Kembali ke Project</RouterLink>
   </div>
+  
 </template>

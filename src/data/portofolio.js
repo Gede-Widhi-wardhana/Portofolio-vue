@@ -1,89 +1,122 @@
 
-export const listTools = [
-  {
-    id: 1,
-    gambar: '/assets/tools/vscode.png',
-    nama: 'Visual Studio Code',
-    ket: 'Code Editor',
-  },
-  {
-    id: 2,
-    gambar: '/assets/tools/reactjs.png',
-    nama: 'React JS',
-    ket: 'Framework',
-  },
-  {
-    id: 3,
-    gambar: '/assets/tools/tailwind.png',
-    nama: 'Tailwind CSS',
-    ket: 'Framework',
-  },
-  {
-    id: 4,
-    gambar: '/assets/tools/bootstrap.png',
-    nama: 'Bootstrap',
-    ket: 'Framework',
-  },
-  {
-    id: 5,
-    gambar: '/assets/tools/js.png',
-    nama: 'JavaScript',
-    ket: 'Language',
-  },
-  {
-    id: 6,
-    gambar: '/assets/tools/nodejs.png',
-    nama: 'Node JS',
-    ket: 'JavaScript Runtime',
-  },
-  {
-    id: 7,
-    gambar: '/assets/tools/github.png',
-    nama: 'GitHub',
-    ket: 'Repository',
-  },
-  {
-    id: 8,
-    gambar: '/assets/tools/figma.png',
-    nama: 'Figma',
-    ket: 'Design App',
-  },
-  {
-    id: 9,
-    gambar: '/assets/tools/Laravel.png',
-    nama: 'Laravel',
-    ket: 'Framework',
-  },
-  {
-    id: 10,
-    gambar: '/assets/tools/python.png',
-    nama: 'Python',
-    ket: 'Language',
-  },
-  {
-    id: 11,
-    gambar: '/assets/tools/vite.png',
-    nama: 'Vite',
-    ket: 'Build Tool',
-  },
-  {
-    id: 12,
-    gambar: '/assets/tools/php.png',
-    nama: 'PHP',
-    ket: 'Language',
-  },
-  {
-    id: 13,
-    gambar: '/assets/tools/mysql.png',
-    nama: 'MySQL',
-    ket: 'Database',
-  },
+export const icons = [
+  { name: 'vue', category: 'frontend', key: 'vue' },
+  { name: 'react', category: 'frontend', key: 'react' },
+  { name: 'tailwind', category: 'frontend', key: 'tailwind' },
+  { name: 'laravel', category: 'backend', key: 'laravel' },
+  { name: 'php', category: 'backend', key: 'php' },
+  { name: 'mysql', category: 'database', key: 'mysql' },
+  { name: 'mongodb', category: 'database', key: 'mongodb' },
+  { name: 'python', category: 'data-science', key: 'python' },
+  { name: 'git', category: 'tools', key: 'git' },
+  { name: 'github', category: 'tools', key: 'github' },
+  { name: 'figma', category: 'design', key: 'figma' },
+  { name: 'vscode', category: 'code editor', key: 'vscode' },
+  { name: 'vite', category: 'tools', key: 'vite' },
+  { name: 'bootstrap', category: 'framework', key: 'bootstrap'},
 ]
+
+export const listIcons ={
+  vue: 'simple-icons:vuedotjs',
+  react: 'simple-icons:react',
+  tailwind: 'simple-icons:tailwindcss',
+  laravel: 'simple-icons:laravel',
+  php: 'simple-icons:php',
+  mysql: 'simple-icons:mysql',
+  mongodb: 'simple-icons:mongodb',
+  python: 'simple-icons:python',
+  git: 'simple-icons:git',
+  github: 'simple-icons:github',
+  figma: 'simple-icons:figma',
+  vscode: 'simple-icons:visualstudiocode',
+  vite: 'simple-icons:vite',
+  bootstrap: 'simple-icons:bootstrap',
+}   
+// export const listTools = [
+//   {
+//     id: 1,
+//     gambar: '/assets/tools/vscode.png',
+//     nama: 'Visual Studio Code',
+//     ket: 'Code Editor',
+//   },
+//   {
+//     id: 2,
+//     gambar: '/assets/tools/reactjs.png',
+//     nama: 'React JS',
+//     ket: 'Framework',
+//   },
+//   {
+//     id: 3,
+//     gambar: '/assets/tools/tailwind.png',
+//     nama: 'Tailwind CSS',
+//     ket: 'Framework',
+//   },
+//   {
+//     id: 4,
+//     gambar: '/assets/tools/bootstrap.png',
+//     nama: 'Bootstrap',
+//     ket: 'Framework',
+//   },
+//   {
+//     id: 5,
+//     gambar: '/assets/tools/js.png',
+//     nama: 'JavaScript',
+//     ket: 'Language',
+//   },
+//   {
+//     id: 6,
+//     gambar: '/assets/tools/nodejs.png',
+//     nama: 'Node JS',
+//     ket: 'JavaScript Runtime',
+//   },
+//   {
+//     id: 7,
+//     gambar: '/assets/tools/github.png',
+//     nama: 'GitHub',
+//     ket: 'Repository',
+//   },
+//   {
+//     id: 8,
+//     gambar: '/assets/tools/figma.png',
+//     nama: 'Figma',
+//     ket: 'Design App',
+//   },
+//   {
+//     id: 9,
+//     gambar: '/assets/tools/Laravel.png',
+//     nama: 'Laravel',
+//     ket: 'Framework',
+//   },
+//   {
+//     id: 10,
+//     gambar: '/assets/tools/python.png',
+//     nama: 'Python',
+//     ket: 'Language',
+//   },
+//   {
+//     id: 11,
+//     gambar: '/assets/tools/vite.png',
+//     nama: 'Vite',
+//     ket: 'Build Tool',
+//   },
+//   {
+//     id: 12,
+//     gambar: '/assets/tools/php.png',
+//     nama: 'PHP',
+//     ket: 'Language',
+//   },
+//   {
+//     id: 13,
+//     gambar: '/assets/tools/mysql.png',
+//     nama: 'MySQL',
+//     ket: 'Database',
+//   },
+// ]
 
 export const listProyek = [
   {
     id: 1,
-    gambar: '/assets/proyek/kubi.jpg',
+    gambar: '/assets/proyek/KUBI.webp',
     slug: 'kursus-hobi',
     nama: 'Kursus Hobi',
     desk: 'Platform kursus hobi, dari cari kursus, daftar, bayar, sampai dapat sertifikat.',
@@ -92,7 +125,7 @@ export const listProyek = [
   },
   {
     id: 2,
-    gambar: '/assets/proyek/sierra.png',
+    gambar: '/assets/proyek/SIERA.webp',
     slug: 'sierra',
     nama: 'SIERRA',
     desk: 'Sistem pengajuan dan pengelolaan surat akademik secara digital.',
@@ -101,7 +134,7 @@ export const listProyek = [
   },
   {
     id: 3,
-    gambar: '/assets/proyek/portofolio.png',
+    gambar: '/assets/proyek/Portofolio.webp',
     slug: 'web-portofolio',
     nama: 'Web Portofolio',
     desk: 'Website portofolio pribadi, untuk menampilkan karya dan pengalaman.',
@@ -110,7 +143,7 @@ export const listProyek = [
   },
   {
     id: 4,
-    gambar: '/assets/proyek/taniloka.jpeg',
+    gambar: '/assets/proyek/TaniLoka.webp',
     slug: 'taniloka',
     nama: 'TaniLoka',
     desk: 'Website untuk menjual produk pertanian secara online.',
@@ -119,7 +152,7 @@ export const listProyek = [
   },
   {
     id: 5,
-    gambar: '/assets/proyek/moviematch.png',
+    gambar: '/assets/proyek/MovieMatch.webp',
     slug: 'moviematch',
     nama: 'MovieMatch',
     desk: 'Website untuk mencari rekomendasi film berdasarkan preferensi.',
