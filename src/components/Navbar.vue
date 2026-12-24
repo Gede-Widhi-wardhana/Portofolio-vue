@@ -27,21 +27,21 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-40 px-4 pointer-events-none">
+  <header class="fixed inset-x-0 top-0 z-40 pointer-events-none">
     <nav
       class="navbar pointer-events-auto mx-auto flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2
       border backdrop-blur-md
       transition-[max-width,margin,padding,border-radius,background-color,border-color,box-shadow]
-      duration-500 ease-out"
+      duration-500 ease-out -mt-10"
       :class="active
         ? 'max-w-3xl mt-3 px-5 py-2 rounded-[2rem] shadow-xl bg-[#8fa1eb] dark:bg-slate-800 border-white/20'
-        : 'max-w-[96rem] mt-0 px-0 py-7 rounded-none bg-[#8fa1eb] dark:bg-slate-800 border-transparent -mr-4 pr-10 -ml-4 pl:10'"
+        : 'max-w-full mt-0 px-0 py-2 rounded-none bg-[#8fa1eb] dark:bg-slate-800 border-transparent -mr-10 pr-10 -ml-0 pl-5'"
     >
       <!-- Logo -->
       <div class="logo">
         <h1
           class="font-bold transition-[font-size] duration-500"
-          :class="active ? 'text-xl' : 'text-2xl md:text-3xl ml-5'"
+          :class="active ? 'text-base' : 'text-2xl md:text-2xl ml-5'"
         >
           Portofolio
         </h1>

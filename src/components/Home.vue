@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { icons, listIcons } from '../data/portofolio.js'
-import heroImage from '/public/assets/Gede Widhi Wardhana.png'
+import heroImage from '/public/assets/Gede Widhi Wardhana.webp'
 import { onMounted, onUnmounted } from 'vue'
 import { Icon } from '@iconify/vue'
 
@@ -102,7 +102,7 @@ onUnmounted(() => {
       <section id="beranda" class="grid md:grid-cols-2 grid-cols-1 items-center -pt-10 -mt-30 gap-6">
         <div class="animate__animated animate__fadeInUp animate__delay-1s">
           <div className="flex items-center gap-3 mb-6 bg-indigo-300 text-black w-fit p-4 rounded-2xl">
-            <img src="/assets/Gede Widhi Wardhana-nbg.png" alt="Gede Widhi Wardhana" className="w-10 rounded-md" loading="lazy" />
+            <img src="/assets/Gede Widhi Wardhana-nbg.webp" alt="Gede Widhi Wardhana" className="w-10 rounded-md" loading="lazy" />
             <q>Ngoding itu seru, kalau ada yang semangatin.</q>
           </div>
           <h1 class="text-5xl font-bold mb-6">
@@ -130,7 +130,7 @@ onUnmounted(() => {
         </div>
 
         <img
-          src="/assets/Gede Widhi Wardhana-nbg.png"
+          src="/assets/Gede Widhi Wardhana-nbg.webp"
           alt="Gede Widhi Wardhana"
           class="w-[500px] rounded-4xl md:ml-auto animate__animated animate__fadeInUp animate__delay-200"
         />
