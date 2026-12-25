@@ -15,7 +15,8 @@ const applyTheme = (dark) => {
 
 // Membaca tema tersimpan
 onMounted(() => {
-  const savedTheme = localStorage.getItem("theme");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("theme"); } catch {}
 
   if (savedTheme !== null) {
     isDark.value = savedTheme === "dark";
@@ -32,7 +33,7 @@ const toggleTheme = () => {
 
   applyTheme(isDark.value);
 
-  localStorage.setItem("theme", isDark.value ? "dark" : "light");
+  try { localStorage.setItem("theme", isDark.value ? "dark" : "light"); } catch {}
 };
 
 </script>
@@ -54,9 +55,9 @@ const toggleTheme = () => {
     </div>
   </div>
   
-  <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+  <svg class="wave-divider block w-full -mb-px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
     <path d="M0,96L48,101.3C96,107,192,117,288,149.3C384,181,480,235,576,224C672,213,768,139,864,117.3C960,96,1056,128,1152,149.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/>
   </svg>
   
-  <Footer class="pr-40 pl-40 pb-10 dark:bg-slate-800  dark:text-slate-100 transition-colors duration-300"/>
+  <Footer class="px-6 md:px-16 lg:px-40 pb-10 dark:bg-slate-800  dark:text-slate-100 transition-colors duration-300"/>
   </template>

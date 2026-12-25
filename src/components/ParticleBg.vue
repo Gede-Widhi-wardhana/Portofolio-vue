@@ -16,6 +16,7 @@ let animationId = null
 let particles = []
 let canvasWidth = 0
 let canvasHeight = 0
+const gerakMinim = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const mouse = {
   x: -1000,
@@ -29,9 +30,9 @@ const mouse = {
 
 const particleColors = {
   light: [
-    '#CFEB8F',
-    '#AB8FEB',
-    '#8FCFEB',
+    '#ebd98e',
+    '#8eebd9',
+    '#d98eeb',
   ],
 
   dark: [
@@ -162,8 +163,8 @@ function resizeCanvas() {
   context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
   const numParticles = Math.min(
-    Math.floor(canvasWidth * canvasHeight / 3000),
-    2250
+    Math.floor(canvasWidth * canvasHeight / 9000),
+    250
   )
 
   particles = Array.from(
@@ -172,11 +173,20 @@ function resizeCanvas() {
   )
 }
 
+// Di HP, bilah alamat mengubah tinggi layar saat digulir.
+// Partikel hanya dibuat ulang jika perubahannya besar.
+function handleResize() {
+  if (window.innerWidth === canvasWidth && Math.abs(window.innerHeight - canvasHeight) < 150) return
+  resizeCanvas()
+  if (gerakMinim) animate()
+}
+
 // Mengganti warna semua partikel saat tema berubah
 function updateParticleColors() {
   particles.forEach((particle) => {
     particle.color = getParticleColor()
   })
+  if (gerakMinim) animate()
 }
 
 function animate() {
@@ -187,7 +197,7 @@ function animate() {
     particle.draw()
   })
 
-  animationId = requestAnimationFrame(animate)
+  if (!gerakMinim) animationId = requestAnimationFrame(animate)
 }
 
 // ======================================
@@ -224,7 +234,7 @@ onMounted(() => {
 
   resizeCanvas()
 
-  window.addEventListener('resize', resizeCanvas)
+  window.addEventListener('resize', handleResize)
   window.addEventListener('mousemove', handleMouseMove)
   window.addEventListener('mouseleave', handleMouseLeave)
 
@@ -234,7 +244,7 @@ onMounted(() => {
 onUnmounted(() => {
   cancelAnimationFrame(animationId)
 
-  window.removeEventListener('resize', resizeCanvas)
+  window.removeEventListener('resize', handleResize)
   window.removeEventListener('mousemove', handleMouseMove)
   window.removeEventListener('mouseleave', handleMouseLeave)
 })

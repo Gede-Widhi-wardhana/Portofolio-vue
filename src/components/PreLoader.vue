@@ -7,7 +7,7 @@ const loading = ref(true)
 onMounted(() => {
   setTimeout(() => {
     loading.value = false
-  }, 500)
+  }, 200)
 })
 </script>
 

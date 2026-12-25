@@ -19,7 +19,7 @@ const gaya = (i) => {
   const sudut = ((i - rotasi.value) / total) * Math.PI * 2
   const samping = Math.sin(sudut)
   const depan = Math.cos(sudut) // 1 = paling depan, -1 = paling belakang
-  const skala = 0.50 + 0.55 * depan 
+  const skala = Math.max(0.3, 0.5 + 0.55 * depan)
   return {
      transform: `translateX(${samping * radius.value}px) translateZ(${(depan - 1) * radius.value}px) rotateY(${samping * 60}deg) scale(${skala})`,
     filter: `brightness(${0.75 + 0.25 * depan})`,
@@ -96,6 +96,8 @@ onUnmounted(() => {
 <template>
   <div
     tabindex="0"
+    role="region"
+    aria-label="Daftar project, gunakan tombol panah kiri dan kanan"
     @keydown.left.prevent="geser(-1)"
     @keydown.right.prevent="geser(1)"
   >
@@ -118,7 +120,7 @@ onUnmounted(() => {
       >
         <div
           :inert="i !== aktif"
-          class="h-full flex flex-col p-4 rounded-md bg-indigo-400 depan:bg-indigo-300 dark:bg-slate-800 shadow-xl"
+          class="h-full flex flex-col p-4 rounded-md bg-indigo-400 dark:bg-slate-800 shadow-xl"
         >
           <img
             :src="proyek.gambar"
@@ -159,11 +161,11 @@ onUnmounted(() => {
     </div>
 
     <div class="flex justify-center items-center gap-4 mt-10">
-      <button aria-label="Project sebelumnya" class="w-10 h-10 rounded-full bg-indigo-300 hover:bg-indigo-200 dark:bg-blue-800 dark:hover:bg-blue-500" @click="geser(-1)">
+      <button aria-label="Project sebelumnya" class="w-10 h-10 rounded-full bg-indigo-400 hover:bg-indigo-300 dark:bg-blue-800 dark:hover:bg-blue-500" @click="geser(-1)">
         <i class="ri-arrow-left-s-line text-xl"></i>
       </button>
-      <span>{{ aktif + 1 }} / {{ total }}</span>
-      <button aria-label="Project berikutnya" class="w-10 h-10 rounded-full bg-indigo-300 hover:bg-indigo-200 dark:bg-blue-800 dark:hover:bg-blue-500" @click="geser(1)">
+      <span aria-live="polite">{{ aktif + 1 }} / {{ total }}</span>
+      <button aria-label="Project berikutnya" class="w-10 h-10 rounded-full bg-indigo-400 hover:bg-indigo-300 dark:bg-blue-800 dark:hover:bg-blue-500" @click="geser(1)">
         <i class="ri-arrow-right-s-line text-xl"></i>
       </button>
     </div>

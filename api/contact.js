@@ -1,6 +1,5 @@
 
 export default async function handler(req, res) {
-  // Hanya menerima POST
   if (req.method !== 'POST') {
     return res.status(405).json({
       success: false,
@@ -11,7 +10,7 @@ export default async function handler(req, res) {
   try {
     const { name, email, message, website } = req.body || {}
 
-    // Honeypot untuk mengabaikan bot spam
+    // Honeypot anti-spam
     if (website) {
       return res.status(200).json({
         success: true,
@@ -34,10 +33,14 @@ export default async function handler(req, res) {
       })
     }
 
+    const cleanName = name.trim()
+    const cleanEmail = email.trim()
+    const cleanMessage = message.trim()
+
     if (
-      name.length > 100 ||
-      email.length > 254 ||
-      message.length > 3000
+      cleanName.length > 100 ||
+      cleanEmail.length > 254 ||
+      cleanMessage.length > 3000
     ) {
       return res.status(400).json({
         success: false,
@@ -45,32 +48,27 @@ export default async function handler(req, res) {
       })
     }
 
-    // Ambil konfigurasi Telegram
+    // Environment variables
     const botToken = process.env.TELEGRAM_BOT_TOKEN
     const chatId = process.env.TELEGRAM_CHAT_ID
-
-    console.log('Token tersedia:', Boolean(botToken))
-    console.log('Chat ID tersedia:', Boolean(chatId))
 
     if (!botToken || !chatId) {
       throw new Error('Konfigurasi Telegram belum tersedia.')
     }
 
-    // Susun pesan
     const telegramMessage = `
-📩 PESAN BARU DARI PORTOFOLIO
+PESAN BARU DARI PORTOFOLIO
 
-👤 Nama:
-${name.trim()}
+Nama:
+${cleanName}
 
-📧 Email:
-${email.trim()}
+Email:
+${cleanEmail}
 
-💬 Pesan:
-${message.trim()}
+Pesan:
+${cleanMessage}
     `.trim()
 
-    // Kirim ke Telegram
     const telegramResponse = await fetch(
       `https://api.telegram.org/bot${botToken}/sendMessage`,
       {

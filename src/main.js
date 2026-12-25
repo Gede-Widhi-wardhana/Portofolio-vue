@@ -10,6 +10,6 @@ import router from './router.js'
 createApp(App).use(router).mount('#app')
 
 AOS.init({
-  duration: 1000,
+  duration: 1100,
   once: true,
 })
