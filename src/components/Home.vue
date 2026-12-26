@@ -101,14 +101,14 @@ onUnmounted(() => clearTimeout(timer))
               href="https://drive.google.com/file/d/1kh0l1rBcizcEWETtG7dbvsBIvXGAftHp/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400"
+              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400 dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-fuchsia-400"
             >
               Download CV
             </a>
 
             <a
               href="#proyek"
-              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400"
+              class="bg-indigo-300 p-4 rounded-2xl hover:bg-indigo-400 dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-fuchsia-400"
             >
               Lihat Project
             </a>
